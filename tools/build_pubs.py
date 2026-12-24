@@ -36,7 +36,7 @@ talks = re.sub(r'<td class="yr">(\d{4})</td>', lambda m: '<td class="yr"><span c
 # the Rutgers seminar and Gordon Research Seminar move to the new "Invited talks & seminars" grouping below
 for _kw in ['Cell type-informed dynamical systems','Manifolds for identification of cell types']:
     talks = re.sub(r'<tr>(?:(?!</tr>).)*?'+re.escape(_kw)+r'(?:(?!</tr>).)*?</tr>', '', talks, flags=re.S)
-STREAMS={'cell':('Cell types','#7F77DD'),'primate':('Primate','#1D9E75'),'mouse':('Mouse VC','#378ADD'),'other':('Other','#888780')}
+STREAMS={'cell':('Cell types','#7F77DD'),'primate':('Primate','#1D9E75'),'mouse':('Mouse VC','#378ADD'),'mousebr':('Mouse','#378ADD'),'other':('Other','#888780')}
 def _stream(sk):
     if sk=='cellxprim': return '<span class="stream stream-split"></span>Cell types &times; Primate'
     if sk=='cellxmouse': return '<span class="stream stream-split-cm"></span>Cell types &times; Mouse VC'
@@ -46,13 +46,17 @@ PUBS_DATA=[
  ('sPrep','in prep (writing)','Population dynamics during mnemonic working memory are structured by a single inhibitory cell type.','&mdash;','r1','First','cellxprim'),
  ('sPrep','in prep (analysis)','The computational geometry of flexible decision-making in prefrontal cortex.','&mdash;','r1','First','primate'),
  ('sPrep','in prep (writing)','Prefrontal neural dynamics underlying abstract perceptual decisions.','&mdash;','r1','First','primate'),
- ('sPre','in submission','Multimodal characterization of pan-inhibitory enhancers for assessing inhibitory neuron function in macaque monkeys.','&mdash;','r3','Co-author','cellxprim'),
+ ('sPrep','in prep','Restructuring of spontaneous behavioral ethograms and thalamocortical dynamics in a mouse model of Down syndrome.','&mdash;','r1','Co-first','mousebr'),
+ ('sPre','2026 pre','Multimodal characterization of putative pan-inhibitory viral constructs in macaque monkeys.','bioRxiv','r3','Co-author','cellxprim'),
  ('sPre','2026 pre','Distinct neural dynamics in prefrontal and premotor cortex during flexible perceptual decisions.','bioRxiv','r2','Second','primate'),
  ('sPub','2026','A multimodal approach for visualizing and identifying electrophysiological cell types in vivo.','Nature Communications','r1','First','cellxmouse'),
  ('sPub','2026','Neuropixels reveal laminar microcircuit organization in monkey V1 in vivo.','PNAS','r3','Co-author','primate'),
  ('sPub','2026','A. J. Major et al. reply.','Nature Neuroscience (reply)','r3','Co-author','primate'),
+ ('sPub','2026','Cellular identity and cortical computation: From cell types to neural representations during abstract perceptual decision-making.','Ph.D. dissertation, Boston University','r1','Author','cellxprim'),
  ('sPub','2025','In vivo cell-type and brain region classification via multimodal contrastive learning.','ICLR (Spotlight)','r3','Co-author','cell'),
  ('sPub','2024','Responses to pattern-violating visual stimuli evolve differently over days in somata and distal apical dendrites.','J. Neuroscience','r3','Co-author','mouse'),
+ ('sPub','2024','Orthogonal representations of sensory evidence and possible actions in macaque dorsolateral prefrontal cortex.','CCN (conference paper)','r1','First','primate'),
+ ('sPub','2024','Neural dynamics in dorsolateral prefrontal cortex underlying flexible perceptual decision-making.','CCN (conference paper)','r2','Second','primate'),
  ('sPre','2023 pre','Differential encoding of temporal context and expectation under representational drift across hierarchically connected areas.','bioRxiv','r3','Co-author','mouse'),
  ('sPub','2023','WaveMAP for identifying putative cell types from in vivo electrophysiology.','STAR Protocols','r1','First','cell'),
  ('sPub','2023','A cortical information bottleneck during decision-making.','eLife','r3','Co-author','primate'),
@@ -182,7 +186,7 @@ for y in range(2016,2027):
     yy=yeary(y); yc=YEAR_COLORS.get(y,'#888780')
     V.append('<line x1="58" y1="%d" x2="362" y2="%d" stroke="%s" stroke-opacity="0.32" stroke-width="1"/>'%(yy,yy,yc))
     V.append('<text x="46" y="%.1f" font-size="11" text-anchor="end" class="lm" style="fill:%s;font-weight:600">%d</text>'%(yy+3.5,yc,y))
-for st,lbl,col in [('cell','Cell types','#7F77DD'),('primate','Primate','#1D9E75'),('mouse','Mouse VC','#378ADD'),('early','Early','#888780'),('talks','Talks','#5F5E5A')]:
+for st,lbl,col in [('cell','Cell types','#7F77DD'),('primate','Primate','#1D9E75'),('mouse','Mouse','#378ADD'),('early','Early','#888780'),('talks','Talks','#5F5E5A')]:
     x=colx[st]
     V.append('<rect x="%.1f" y="60" width="10" height="10" rx="2" fill="%s"/>'%(x-5,col))
     V.append('<text x="%.1f" y="86" font-size="10" text-anchor="middle" font-weight="600" class="lt">%s</text>'%(x,lbl))
@@ -281,14 +285,21 @@ JS = r'''
     var LINKS = {
       'WaveMAP — cell type diversity': [['Paper','https://elifesciences.org/articles/67490'],['Code','https://github.com/EricKenjiLee/WaveMAP_Paper']],
       'WaveMAP for identifying putative cell types from extracellular': [['Paper','https://pubmed.ncbi.nlm.nih.gov/37220000/']],
-      'PhysMAP': [['Preprint','https://www.biorxiv.org/content/10.1101/2025.07.24.666654v1'],['Code','https://github.com/EricKenjiLee/PhysMAP_Manuscript']]
+      'PhysMAP': [['Preprint','https://www.biorxiv.org/content/10.1101/2025.07.24.666654v1'],['Code','https://github.com/EricKenjiLee/PhysMAP_Manuscript']],
+      'pan-inhibitory viral constructs': [['Preprint','https://www.biorxiv.org/content/10.64898/2026.10.27.761178v1']],
+      'Orthogonal representations of sensory evidence': [['Paper','https://2024.ccneuro.org/pdf/423_Paper_authored_CCN2024_NonAnon2.pdf']],
+      'dorsolateral prefrontal cortex underlying flexible': [['Paper','https://2024.ccneuro.org/pdf/389_Paper_authored_CCN_Abstract_Author.pdf']]
     };
     var EXTRA = {
       'cell type diversity via nonlinear':{a:'Lee, E.K., Balasubramanian, H., Tsolias, A., Anakwe, S.U., Medalla, M., et al.',s:'Applies nonlinear dimensionality reduction (UMAP) and graph-based clustering to extracellular spike waveforms, revealing more putative cell-type classes in primate premotor cortex than the classic narrow/broad split.'},
       'for identifying putative cell types from extracellular':{a:'Lee, E.K., Carr, N., Perliss, A., & Chandrasekaran, C.',s:'A step-by-step protocol for running WaveMAP end-to-end to identify putative cell types from in vivo extracellular electrophysiology.'},
       'multimodal contrastive learning':{a:'Yu, H., Lyu, H., Xu, E.Y., Windolf, C., Lee, E.K., Yang, F., Shelton, A.M., Olsen, S., et al.',s:'Uses multimodal contrastive learning to classify neuronal cell types and brain regions directly from in vivo electrophysiology.'},
       'PhysMAP':{a:'Lee, E.K., Gül, A.E., Heller, G., Lakunina, A., Yu, H., Shelton, A., Olsen, S., et al.',s:'Fuses several electrophysiological modalities (waveform, autocorrelogram, and more) into one embedding to visualize and identify cell types in vivo, improving on single-feature methods.'},
-      'pan-inhibitory enhancers':{a:'Medalla, M., Boucher, P., …, Lee, E.K., et al.',s:'Characterizes viral enhancer tools for labeling and assessing the function of inhibitory neurons in the macaque cortex.'},
+      'pan-inhibitory viral constructs':{a:'Medalla, M., Boucher, P.O., Mojica, C.A.R., Bhatt, H., Snyder, B., Zhou, Y., …, Lee, E.K., …, & Chandrasekaran, C.',s:'Tests three viral constructs for targeting inhibitory neurons in macaque cortex: expression is highly specific to inhibitory cells but incomplete across subtypes, and the vectors work for optotagging and for suppressing neural activity in vivo.'},
+      'spontaneous behavioral ethograms':{a:'',s:'Examines how trisomy 21 restructures spontaneous behavioral ethograms across contexts and how those behavioral state shifts map onto awake thalamocortical network activity in TcMAC21 mice and euploid littermates. Uses unsupervised behavioral segmentation (Keypoint-MoSeq) and movement-regime clustering (UMAP/Louvain) from 3D multi-camera recordings and an air-lifted 2D arena (Neurotar Mobile HomeCage) to quantify genotype-specific shifts in ethogram composition, turning/locomotor motifs, and context-dependent transitions between freely moving and head-fixed states. Integrates these ethograms with high-density Neuropixels recordings across motor cortex, hippocampus, and thalamus to relate individual behavioral profiles to neural ramping, burst-versus-tonic relay dynamics, and LFP arousal signatures.'},
+      'Cellular identity and cortical computation':{a:'Lee, E.K.'},
+      'Orthogonal representations of sensory evidence':{a:'Lee, E.K., Wang, T., Carr, N., Moosmann, V., Boucher, P.O., & Chandrasekaran, C.',s:'Compares prefrontal recordings with a recurrent neural network performing the same two decision-making tasks, and finds that sensory evidence and possible actions occupy orthogonal subspaces before combining into an action choice.'},
+      'dorsolateral prefrontal cortex underlying flexible':{a:'Wang, T., Lee, E.K., Carr, N., & Chandrasekaran, C.',s:'Combines recordings from three macaques with recurrent neural network models to ask how dorsolateral prefrontal cortex supports flexible perceptual decisions, and proposes a candidate input-driven dynamical mechanism.'},
       'cortical information bottleneck':{a:'Kleinman, M., Wang, T., Xiao, D., Feghhi, E., Lee, E.K., Carr, N., Li, Y., Hadidi, N., et al.',s:'Finds that prefrontal population activity compresses sensory information into a low-dimensional bottleneck aligned with the upcoming decision.'},
       'laminar microcircuit organization':{a:'Carr, N., Zhu, S., Chen, X., Lee, E.K., Perliss, A., Moore, T., & Chandrasekaran, C.',s:'Uses Neuropixels recordings to map the laminar microcircuit organization of primary visual cortex in the behaving monkey.'},
       'spectrolaminar motif':{a:'Major, A.J., Abdaltawab, A., Phillips, J.M., Wang, T., Lee, E.K., Lichtenfeld, M.J., Chandrasekaran, C., et al.',s:'Replies to Mackey et al., confirming a ubiquitous spectrolaminar motif across diverse cortical areas with data from multiple research groups, and introduces vFLIP2, an improved tool for identifying cortical layers.'},
@@ -324,6 +335,7 @@ JS = r'''
       else if(/INVITED/.test(kind)){bt='Invited talk';bc='b-inv';}
       else if(/CONTRIBUTED/.test(kind)){bt='Talk';bc='b-con';}
       else if(/Published/.test(meta)){bt='Published';bc='b-pub';}
+      else if((m=/(Conference paper|Dissertation)\.?$/.exec(meta))){bt=m[1];bc='b-pub';}
       var links='';
       for(var key in LINKS){ if(blurb.indexOf(key)>=0){ links=LINKS[key].map(function(l){return '<a href="'+l[1]+'" target="_blank" rel="noopener">'+l[0]+'</a>';}).join(''); break; } }
       var extra=null;
@@ -378,7 +390,11 @@ _TITLES={
  'for identifying putative cell types from extracellular':'WaveMAP for identifying putative cell types from in vivo electrophysiology.',
  'multimodal contrastive learning':'In vivo cell-type and brain region classification via multimodal contrastive learning.',
  'PhysMAP':'A multimodal approach for visualizing and identifying electrophysiological cell types in vivo.',
- 'pan-inhibitory enhancers':'Multimodal characterization of pan-inhibitory enhancers for assessing inhibitory neuron function in macaque monkeys.',
+ 'pan-inhibitory viral constructs':'Multimodal characterization of putative pan-inhibitory viral constructs in macaque monkeys.',
+ 'spontaneous behavioral ethograms':'Restructuring of spontaneous behavioral ethograms and thalamocortical dynamics in a mouse model of Down syndrome.',
+ 'Cellular identity and cortical computation':'Cellular identity and cortical computation: From cell types to neural representations during abstract perceptual decision-making.',
+ 'Orthogonal representations of sensory evidence':'Orthogonal representations of sensory evidence and possible actions in macaque dorsolateral prefrontal cortex.',
+ 'dorsolateral prefrontal cortex underlying flexible':'Neural dynamics in dorsolateral prefrontal cortex underlying flexible perceptual decision-making.',
  'cortical information bottleneck':'A cortical information bottleneck during decision-making.',
  'laminar microcircuit organization':'Neuropixels reveal laminar microcircuit organization in monkey V1 in vivo.',
  'spectrolaminar motif':'A. J. Major et al. reply.',
