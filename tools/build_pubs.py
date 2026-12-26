@@ -283,7 +283,8 @@ JS = r'''
       'WaveMAP — cell type diversity': [['Paper','https://elifesciences.org/articles/67490'],['Code','https://github.com/EricKenjiLee/WaveMAP_Paper']],
       'WaveMAP for identifying putative cell types from extracellular': [['Paper','https://pubmed.ncbi.nlm.nih.gov/37220000/']],
       'PhysMAP': [['Preprint','https://www.biorxiv.org/content/10.1101/2025.07.24.666654v1'],['Code','https://github.com/EricKenjiLee/PhysMAP_Manuscript']],
-      'pan-inhibitory viral constructs': [['Preprint','https://www.biorxiv.org/content/10.64898/2026.10.27.761178v1']]
+      'pan-inhibitory viral constructs': [['Preprint','https://www.biorxiv.org/content/10.64898/2026.10.27.761178v1']],
+      'What makes a mechanism?': [['Workshop site','https://celltypestodynamics.github.io/2027/']]
     };
     var EXTRA = {
       'cell type diversity via nonlinear':{a:'Lee, E.K., Balasubramanian, H., Tsolias, A., Anakwe, S.U., Medalla, M., et al.',s:'Applies nonlinear dimensionality reduction (UMAP) and graph-based clustering to extracellular spike waveforms, revealing more putative cell-type classes in primate premotor cortex than the classic narrow/broad split.'},
